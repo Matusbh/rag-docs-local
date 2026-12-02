@@ -143,6 +143,26 @@ The question must be 3–500 characters long; otherwise the API returns `422`.
 
 Returns `{"status": "ok"}`. Intended for monitoring / container health checks.
 
+## Screenshots
+
+**Answer with sources**
+
+Asking in Czech "Which oil is used in the HP-400 press?". The API answers from the manual and returns the 3 most similar chunks, each with its source file, page number and similarity score, so every answer can be checked.
+
+![Answer with sources](images/Pregunta1.png)
+
+**Question outside the documents**
+
+Asking something that isn't in the documents ("What is the capital of France?"). Instead of inventing an answer, it replies "I couldn't find this information in the documentation" and returns no sources.
+
+![Question outside the documents](images/Pregunta2.png)
+
+**Input validation**
+
+Input validation with Pydantic: questions shorter than 3 characters are rejected with a 422 before reaching the model.
+
+![Input validation](images/pregunta3.png)
+
 ## Configuration
 
 All settings live in `src/config.py`:
